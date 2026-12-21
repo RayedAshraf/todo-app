@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do App | Rayed</title>
+  <meta name="description" content="A simple, fast to-do app that saves your tasks in your browser." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <h1>My Tasks</h1>
+        <p id="date" class="date"></p>
+      </div>
+      <button id="theme" class="icon-btn" aria-label="Toggle light/dark theme" title="Toggle theme">🌙</button>
+    </header>
+
+    <div class="progress" aria-hidden="true"><div id="bar" class="bar"></div></div>
+    <p id="summary" class="summary"></p>
+
+    <form id="form" class="add" autocomplete="off">
+      <input id="input" type="text" placeholder="What do you need to do?" maxlength="120" aria-label="New task" required />
+      <select id="priority" aria-label="Priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button type="submit" class="add-btn">Add</button>
+    </form>
+
+    <div class="toolbar">
+      <div class="filters" role="tablist">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="active">Active</button>
+        <button class="filter" data-filter="done">Done</button>
+      </div>
+      <input id="search" type="search" placeholder="Search…" aria-label="Search tasks" />
+    </div>
+
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="empty">🎉 Nothing here. Add a task above!</p>
+
+    <footer class="bottom">
+      <button id="clear" class="link-btn">Clear completed</button>
+      <span class="hint">Double-click a task to edit · Drag to reorder</span>
+    </footer>
+  </main>
+
+  <p class="credit">Made by <a href="https://rayedashraf.github.io">Ashraf Mahmud Rayed</a> · <a href="https://github.com/RayedAshraf/todo-app">Source</a></p>
+
+  <script src="script.js"></script>
+</body>
+</html>
